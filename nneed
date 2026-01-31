@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>For Sana 💖</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+      overflow: hidden;
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      z-index: 2;
+    }
+    h1 {
+      color: #d63384;
+      margin-bottom: 25px;
+    }
+    button {
+      font-size: 1.7rem;
+      padding: 15px 45px;
+      border: none;
+      border-radius: 40px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-10vh); }
+    }
+    .confetti {
+      position: fixed;
+      font-size: 22px;
+      animation: pop 2s ease-out forwards;
+    }
+    @keyframes pop {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-200px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Sana, will you be my Valentine? 💖</h1>
+    <button onclick="yesClicked()">Yes</button>
+  </div>
+
+  <script>
+    for (let i = 0; i < 20; i++) {
+      let h = document.createElement('div');
+      h.className = 'heart';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = (4 + Math.random() * 4) + 's';
+      h.innerHTML = '❤️';
+      document.body.appendChild(h);
+    }
+
+    function yesClicked() {
+      document.querySelector('button').innerHTML = 'I said YES! 💕';
+      for (let i = 0; i < 30; i++) {
+        let c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.top = '60vh';
+        c.innerHTML = '🎉';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 2000);
+      }
+    }
+  </script>
+
+</body>
+</html>
